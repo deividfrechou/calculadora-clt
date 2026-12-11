@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Faz a página se ajustar à largura do celular. viewport-fit=cover usa a tela toda. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de Férias, 13º Salário e Rescisão (CLT 2026)</title>
+<!-- Texto que aparece nos resultados de busca. -->
+<meta name="description" content="Calculadora gratuita de férias, 13º salário e rescisão para quem tem carteira assinada (CLT), com as tabelas de INSS e Imposto de Renda de 2026.">
+<!-- Fonte Schibsted Grotesk (Google Fonts). Sem internet, o navegador usa a fonte padrão do sistema. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<!-- Arquivo com toda a aparência. -->
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<!-- Coluna central que limita a largura do conteúdo (veja .wrap no estilo.css). -->
+<div class="wrap">
+<!-- CABEÇALHO: título e explicação curta. -->
+<header>
+<h1>Quanto você tem a receber? Férias, 13º e rescisão</h1>
+<p>Para quem trabalha com carteira assinada (CLT). Preencha seus dados, escolha o que quer calcular e veja a conta linha por linha, com as tabelas de INSS e Imposto de Renda de 2026.</p>
+</header>
+
+<!-- DADOS COMUNS aos três cálculos. Os ids (sal, var, dep) são lidos pelo script.js. -->
+<div class="box base">
+<div><label for="sal">Salário bruto mensal (R$)</label><input id="sal" type="number" min="0" step="50" value="3000"></div>
+<div><label for="var">Média de extras e comissões (R$) <small>por mês, opcional</small></label><input id="var" type="number" min="0" step="10" value="0"></div>
+<div><label for="dep">Dependentes no Imposto de Renda</label><input id="dep" type="number" min="0" max="20" step="1" value="0"></div>
+</div>
+
+<!-- ABAS: o atributo data-t liga cada botão ao painel com o mesmo id. A troca é feita no script.js. -->
+<nav role="tablist" aria-label="Cálculos">
+<button role="tab" aria-selected="true" data-t="fe">Férias</button>
+<button role="tab" aria-selected="false" data-t="dt">13º salário</button>
+<button role="tab" aria-selected="false" data-t="rs">Rescisão</button>
+</nav>
+
+<!-- ABA 1, FÉRIAS. Entradas: faltas e venda de 1/3. O resultado entra na div id="feOut". -->
+<section class="panel on" id="fe">
+<div class="grid">
+<div class="box">
+<h2>Dados das férias</h2>
+<label for="faltas">Faltas sem justificativa no período de 12 meses</label>
+<select id="faltas"><option value="30">Até 5 faltas (30 dias de férias)</option><option value="24">De 6 a 14 faltas (24 dias)</option><option value="18">De 15 a 23 faltas (18 dias)</option><option value="12">De 24 a 32 faltas (12 dias)</option><option value="0">Mais de 32 faltas (sem direito)</option></select>
+<label class="chk"><input type="checkbox" id="abono">Quero vender 1/3 das férias (abono pecuniário)</label>
+</div>
+<div class="box" id="feOut"></div>
+</div>
+<div class="note">As férias devem ser pagas até 2 dias antes do início. O desconto de INSS e IR aqui considera só o valor das férias, sem somar com o salário do mês. O abono não tem desconto de INSS nem de IR.</div>
+</section>
+
+<!-- ABA 2, 13º SALÁRIO. Entrada: meses trabalhados (a lista é montada pelo script.js). Resultado em id="dtOut". -->
+<section class="panel" id="dt">
+<div class="grid">
+<div class="box">
+<h2>Dados do 13º</h2>
+<label for="meses">Meses trabalhados no ano <small>conte o mês com 15 dias ou mais</small></label>
+<select id="meses"></select>
+</div>
+<div class="box" id="dtOut"></div>
+</div>
+<div class="note">A 1ª parcela (metade do valor bruto, sem descontos) vai até 30 de novembro. A 2ª vai até 20 de dezembro e leva todos os descontos. O imposto do 13º é calculado à parte do salário, com o redutor de 2026.</div>
+</section>
+
+<!-- ABA 3, RESCISÃO. Motivo, datas, aviso prévio, férias vencidas e saldo do FGTS. Resultado em id="rsOut". -->
+<section class="panel" id="rs">
+<div class="grid">
+<div class="box">
+<h2>Dados da rescisão</h2>
+<label for="tipo">Motivo do fim do contrato</label>
+<select id="tipo">
+<option value="sjc">Demissão sem justa causa</option>
+<option value="ped">Pedido de demissão</option>
+<option value="jc">Demissão por justa causa</option>
+<option value="ac">Acordo entre as partes (art. 484-A)</option>
+<option value="exp">Fim de contrato de experiência ou prazo determinado</option>
+</select>
+<label for="adm">Data de admissão</label><input id="adm" type="date" value="2022-03-01">
+<label for="dem">Último dia de trabalho</label><input id="dem" type="date">
+<label for="aviso">Aviso prévio</label>
+<select id="aviso"><option value="t">Trabalhado</option><option value="i">Indenizado (não trabalhado)</option></select>
+<label for="venc">Períodos de férias vencidos e não tirados</label>
+<select id="venc"><option value="0">Nenhum</option><option value="1">1 período</option><option value="2">2 períodos</option></select>
+<label for="fgts">Saldo do FGTS <small>veja no app FGTS; vazio = estimativa</small></label>
+<input id="fgts" type="number" min="0" step="100" placeholder="Ex.: 12000">
+</div>
+<div class="box" id="rsOut"></div>
+</div>
+<div class="note">Estimativa para conferência. Convenção coletiva, estabilidades, horas extras de meses anteriores, férias em dobro e descontos específicos podem mudar o valor. A empresa tem 10 dias corridos após o fim do contrato para pagar. Em caso de dúvida, procure o sindicato, o Ministério do Trabalho ou a Defensoria Pública.</div>
+</section>
+
+<!--
+  ESPAÇO RESERVADO PARA O GOOGLE FORMS
+  1) No Google Forms, clique em Enviar > ícone "<>" (Incorporar HTML) e copie o endereço do iframe.
+  2) Tire as marcas de comentário abaixo e troque LINK_DO_FORMS pelo endereço copiado.
+<section id="formulario" class="box" aria-labelledby="tf">
+  <h2 id="tf">Envie sua dúvida ou sugestão</h2>
+  <iframe src="LINK_DO_FORMS" title="Formulário de contato" width="100%" height="700" style="border:0">Carregando…</iframe>
+</section>
+-->
+
+<!-- RODAPÉ: lembra de onde vêm as tabelas de INSS e IR. Atualize este texto quando mudar as tabelas no script.js. -->
+<footer>Referências usadas: INSS 2026 (alíquotas de 7,5% a 14%, teto de R$ 8.475,55); IRRF 2026 com desconto simplificado de R$ 607,20, dedução de R$ 189,59 por dependente e redutor da Lei 15.270/2025. Estas tabelas mudam, confira nos sites do INSS e da Receita. Ferramenta informativa, sem valor de cálculo oficial.</footer>
+</div>
+
+<!-- Arquivo com toda a lógica. Fica no final para a página aparecer antes de o script carregar. -->
+<script src="script.js"></script>
+</body>
+</html>
